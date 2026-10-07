@@ -1,0 +1,6 @@
+4 2
+alpha beta
+gamma delta
+alpha gamma
+beta delta
+alpha gamma

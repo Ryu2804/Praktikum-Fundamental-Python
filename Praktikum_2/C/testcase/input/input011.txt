@@ -1,0 +1,6 @@
+4 1
+alpha beta
+gamma delta
+unique_word here
+epsilon zeta
+unique_word

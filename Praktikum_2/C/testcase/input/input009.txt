@@ -1,0 +1,5 @@
+3 2
+same same text
+same same text
+different words
+same text

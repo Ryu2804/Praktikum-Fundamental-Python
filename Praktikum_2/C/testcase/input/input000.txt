@@ -1,0 +1,6 @@
+4 2
+the cat sat on the mat
+the dog sat
+cat dog cat
+hello world
+the cat
