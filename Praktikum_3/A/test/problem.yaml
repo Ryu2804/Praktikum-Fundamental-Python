@@ -1,0 +1,5 @@
+name: Tarian Penghancur Raya
+author: RyZ
+limits:
+  memory: 256
+validation: default
