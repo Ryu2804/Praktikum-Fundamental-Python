@@ -1,0 +1,5 @@
+name: Pohon Ekspresi
+author: rust devil
+limits:
+  memory: 256
+validation: default
