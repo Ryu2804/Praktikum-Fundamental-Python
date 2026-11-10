@@ -1,0 +1,5 @@
+name: Perjalanan Labubu
+author: Daffa
+limits:
+  memory: 256
+validation: default
