@@ -1,0 +1,5 @@
+name: Urutan Sebelum Kabut
+author: Daffa
+limits:
+  memory: 256
+validation: default
