@@ -1,0 +1,62 @@
+## Urutan Sebelum Kabut
+
+Di kota ini, tidak ada papan nama jalan, peta digital selalu mati begitu melewati perbatasan, dan warga enggan menatap mata orang asing terlalu lama. Setiap perjalanan yang selamat selalu dimulai dari satu titik yang sama: sebuah menara jam tua yang berhenti berdetak di koordinat $(0, 0)$.
+
+Menjelang senja, kabut tebal mulai turun. Di tanganmu tergenggam $N$ sobekan kertas bernomor $1$ hingga $N$ yang ditinggalkan penghuni sebelumnya. Masing-masing kertas berisi rangkaian kode arah yang dipisahkan spasi—seperti `4U 2L 3D`—menuju tempat-tempat persembunyian di seluruh penjuru kota yang berpola petak:
+
+* `U` (*Up*): melangkah ke utara ($y$ bertambah)
+* `D` (*Down*): melangkah ke selatan ($y$ berkurang)
+* `R` (*Right*): melangkah ke timur ($x$ bertambah)
+* `L` (*Left*): melangkah ke barat ($x$ berkurang)
+
+Seorang penjaga pintu sempat berbisik sebelum menghilang ke balik kabut: kamu tidak boleh mendatangi tempat-tempat itu secara acak. Seluruh rute wajib diurutkan dari peringkat $1$ (paling aman) hingga peringkat $N$ berdasarkan tiga hukum tak tertulis yang tidak pernah dijelaskan alasannya:
+
+1. **Jangan terlalu lama di jalan.** Rute dengan **total langkah** paling sedikit (jumlah seluruh angka pada rute tersebut) selalu ditempatkan lebih dulu. Konon, semakin banyak langkah yang kamu ambil, semakin jelas jejakmu terdengar.
+2. **Tetaplah dalam jangkauan menara.** Jika total langkahnya sama, rute yang titik akhirnya $(x, y)$ memiliki **jarak Euclidean** (garis lurus) terkecil dari menara jam $(0, 0)$—yakni $\sqrt{x^2 + y^2}$—harus didahulukan. Di luar jangkauan bayangan menara, kabut menjadi jauh lebih pekat.
+3. **Jangan melawan urutan catatan.** Jika total langkah dan jarak Euclidean-nya masih sama persis, dahulukan rute dengan **nomor kertas (indeks input)** yang lebih kecil.
+
+Tepat saat kabut mulai menyelimuti kakimu, kamu menyadari ada satu pesan singkat tertulis di balik telapak tanganmu sendiri: sebuah angka **$X$**. Kamu tidak ingat kapan menulisnya, tetapi kamu tahu satu hal—sebelum malam benar-benar jatuh, kamu harus menemukan ada di **peringkat ke berapa** rute nomor $X$ tersebut setelah seluruh rute diurutkan.
+
+---
+
+### Format Input
+
+* Baris pertama berisi satu bilangan bulat $N$ ($1 \le N \le 100$), menyatakan jumlah rute.
+* $N$ baris berikutnya masing-masing berisi rangkaian instruksi untuk rute nomor $1$ hingga $N$, dipisahkan oleh spasi. Setiap rute terdiri dari maksimal $50$ instruksi dengan angka langkah antara $1$ hingga $100$.
+* Baris terakhir berisi satu bilangan bulat $X$ ($1 \le X \le N$), menyatakan nomor rute yang tertulis di telapak tanganmu.
+
+### Format Output
+
+Satu bilangan bulat yang menyatakan peringkat rute nomor $X$ setelah seluruh rute diurutkan sesuai hukum yang berlaku (peringkat dimulai dari $1$).
+
+---
+
+### Contoh Input
+
+```text
+5
+2U 2R 1D
+3U 2D
+2R 3U
+1U 2R
+2U 1R
+1
+
+```
+
+### Contoh Output
+
+```text
+4
+
+```
+
+### Penjelasan
+
+Berdasarkan hukum yang berlaku:
+
+* Rute **4** (`1U 2R`) dan **5** (`2U 1R`) sama-sama hanya butuh $3$ langkah dan berakhir pada jarak Euclidean $\sqrt{5}$ dari $(0, 0)$. Karena nomor kertas $4 < 5$, rute **4** menempati peringkat ke-1 dan rute **5** peringkat ke-2.
+* Rute **1**, **2**, dan **3** sama-sama membutuhkan $5$ langkah. Jarak Euclidean masing-masing dari menara jam $(0, 0)$ adalah $\sqrt{5}$ (rute 1), $\sqrt{1}$ (rute 2), dan $\sqrt{13}$ (rute 3). Urutannya menjadi **2**, lalu **1**, lalu **3**.
+
+Urutan lengkapnya adalah: `4, 5, 2, 1, 3`.
+Maka, rute nomor **1** berada di peringkat ke-**4**.
