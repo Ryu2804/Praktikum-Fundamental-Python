@@ -1,0 +1,52 @@
+## Jelly Is Back
+
+*Mas Faiz, aku pinjem Jelly ya*
+
+Jelly terjebak di sebuah labirin yang sangat aneh. Labirin tersebut memiliki ukuran **$N \times M$**. Jelly memerlukan bantuan untuk menemukan jalan keluar. Saat ini posisi Jelly adalah di $(0, 0)$, dan pintu keluar ada di $(N, M)$. Namun, Jelly perlu mengambil barang-barang milik Jelly terlebih dahulu sebelum keluar. Barang-barang Jelly berada di checkpoint yang ditandai oleh `"!"` sebanyak **$P$**. Anehnya, ketika Jelly sampai ke checkpoint, maze akan berubah, dimana tembok akan menjadi jalan yang bisa dilalui dan sebaliknya. Selain itu, Jelly tidak boleh melewati petak yang sudah pernah dilalui sebelumnya. Jelly jadi bingung ＞﹏＜ . Kalau Jelly menemukan jalan keluar, berikan rute yang perlu diambil Jelly (`D`, `U`, `L`, `R`). Jika tidak, maka keluarkan `"Jelly meninggal kelaparan"`.
+
+Perlu diingat, pergerakan Jelly memiliki prioritas, dimana Jelly mengutamakan pergerakan ke bawah (`D`), lalu ke atas (`U`), lalu ke kiri (`L`), dan terakhir ke kanan (`R`).
+
+---
+
+### Format Input
+
+* Baris pertama berisi $N$ $M$, yang merupakan ukuran maze.
+* Baris kedua berisi $P$, yang merupakan jumlah checkpoint.
+* Baris ketiga dan seterusnya merupakan bentuk maze.
+
+### Constraints
+
+* $5 \le N, M \le 1000$
+* $1 \le P \le 5$
+* `Maze(0, 0) == "."` (Jelly selalu mulai dari $(0, 0)$)
+
+### Format Output
+
+* Satu baris rute yang diambil oleh Jelly atau `"Jelly meninggal kelaparan"`.
+
+---
+
+### Contoh Input
+
+```text
+5 6
+2
+..####
+#...!#
+#.####
+#...!#
+#..#..
+```
+
+### Contoh Output
+
+```text
+RDRRRDDDR
+```
+
+### Penjelasan
+
+1. Jelly akan berjalan menuju checkpoint yang pertama (`RDRRR`) — lihat `soal/img/jelly1.png`. (Jika dari `(1, 1)` Jelly ke bawah menuju checkpoint `(3, 4)` lalu ke `(1, 4)`, Jelly terjebak karena tidak boleh melewati petak `(1, 1)` yang sudah dilalui, sehingga rute tersebut gagal dan Jelly memilih ke kanan.)
+2. Setelah itu, maze akan berubah bentuk, dan Jelly akan meneruskan perjalanan ke checkpoint selanjutnya (`DD`) — lihat `soal/img/jelly2.png`.
+3. Setelah ke checkpoint terakhir, Jelly akan berjalan keluar (`DR`) — lihat `soal/img/jelly3.png`.
+4. Rute full (`RDRRRDDDR`) — lihat `soal/img/jelly4.png`.

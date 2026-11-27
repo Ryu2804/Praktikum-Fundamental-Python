@@ -1,0 +1,5 @@
+name: Jelly Is Back
+author: triwibawa07
+limits:
+  memory: 256
+validation: default
